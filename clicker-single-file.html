@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Pão de Queijo Clicker</title>
+  <style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f0f0f0;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative; /* Necessário para o posicionamento absoluto do footer */
+}
+
+.container {
+  background: #fff;
+  width: 80vw;
+  height: 45vw;
+  max-width: 1200px;
+  max-height: 675px;
+  padding: 30px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+}
+
+h1 {
+  font-size: 2.5rem;
+}
+
+.clickButton {
+  width: 600px;
+  height: 600px;
+  cursor: pointer;
+}
+
+.upgrades {
+  margin-top: 30px;
+}
+
+button {
+  padding: 15px 30px;
+  font-size: 16px;
+  margin: 10px;
+  cursor: pointer;
+}
+
+/* Estilos para a mensagem "Feito por Kaio" */
+.footer-text {
+  position: absolute;
+  bottom: 20px;  /* Distância da borda inferior */
+  right: 20px;   /* Distância da borda direita */
+  font-size: 16px;
+  color: #333;
+  font-style: italic;
+}
+
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>Pão de Queijo Clicker</h1>
+    <p>Moedas: <span id="coins">0</span></p>
+
+    <img id="clickButton" class="clickButton" src="https://i.postimg.cc/4xTDdN5b/P-o.png" alt="Pão de Queijo" />
+
+    <div class="upgrades">
+      <h2>Upgrades</h2>
+      <button id="upgradeClick">Aumentar por clique (+1) - Custo: <span id="clickUpgradeCost">10</span></button>
+      <button id="autoClicker">Auto Clicker (+1/s) - Custo: <span id="autoClickerCost">50</span></button>
+      <button id="multiplierUpgrade">Multiplicador de Moeda (x2) - Custo: <span id="multiplierUpgradeCost">100</span></button>
+      <button id="speedUpgrade">Aumentar Velocidade (+1/s) - Custo: <span id="speedUpgradeCost">200</span></button>
+    </div>
+  </div>
+
+  <!-- Mensagem no canto inferior direito -->
+  <div class="footer-text">Feito por Kaio</div>
+
+  <script>
+let coins = 0;
+let coinsPerClick = 1;
+let autoClickers = 0;
+let clickMultiplier = 1;  // Multiplicador de moedas
+let speedIncrease = 0;    // Aumento da velocidade do auto-clicker
+
+let clickUpgradeCost = 10;
+let autoClickerCost = 50;
+let multiplierUpgradeCost = 100;
+let speedUpgradeCost = 200;
+
+const coinsDisplay = document.getElementById("coins");
+const clickButton = document.getElementById("clickButton");
+
+const upgradeClickBtn = document.getElementById("upgradeClick");
+const autoClickerBtn = document.getElementById("autoClicker");
+const multiplierUpgradeBtn = document.getElementById("multiplierUpgrade");
+const speedUpgradeBtn = document.getElementById("speedUpgrade");
+
+const clickUpgradeCostDisplay = document.getElementById("clickUpgradeCost");
+const autoClickerCostDisplay = document.getElementById("autoClickerCost");
+const multiplierUpgradeCostDisplay = document.getElementById("multiplierUpgradeCost");
+const speedUpgradeCostDisplay = document.getElementById("speedUpgradeCost");
+
+// Carregar o som do clique
+const clickSound = new Audio('C:\Users\Usuario\Downloads\Compressed\clicker\Data\click.mp3');  // Substitua com o link ou caminho para o seu som
+
+clickButton.addEventListener("click", () => {
+  // Toca o som toda vez que o botão é clicado
+  clickSound.play();
+
+  coins += coinsPerClick * clickMultiplier;  // Aplicando o multiplicador no clique
+  updateDisplay();
+});
+
+upgradeClickBtn.addEventListener("click", () => {
+  if (coins >= clickUpgradeCost) {
+    coins -= clickUpgradeCost;
+    coinsPerClick += 1;
+    clickUpgradeCost = Math.floor(clickUpgradeCost * 1.5);
+    updateDisplay();
+  }
+});
+
+autoClickerBtn.addEventListener("click", () => {
+  if (coins >= autoClickerCost) {
+    coins -= autoClickerCost;
+    autoClickers += 1;
+    autoClickerCost = Math.floor(autoClickerCost * 1.7);
+    updateDisplay();
+  }
+});
+
+multiplierUpgradeBtn.addEventListener("click", () => {
+  if (coins >= multiplierUpgradeCost) {
+    coins -= multiplierUpgradeCost;
+    clickMultiplier *= 2;  // Multiplicador de moedas
+    multiplierUpgradeCost = Math.floor(multiplierUpgradeCost * 1.7);
+    updateDisplay();
+  }
+});
+
+speedUpgradeBtn.addEventListener("click", () => {
+  if (coins >= speedUpgradeCost) {
+    coins -= speedUpgradeCost;
+    speedIncrease += 1;  // Aumenta a taxa de geração automática de moedas
+    speedUpgradeCost = Math.floor(speedUpgradeCost * 1.7);
+    updateDisplay();
+  }
+});
+
+// Gera moedas automaticamente a cada segundo, com aumento de velocidade
+setInterval(() => {
+  coins += autoClickers + speedIncrease;
+  updateDisplay();
+}, 1000);
+
+function updateDisplay() {
+  coinsDisplay.textContent = coins;
+  clickUpgradeCostDisplay.textContent = clickUpgradeCost;
+  autoClickerCostDisplay.textContent = autoClickerCost;
+  multiplierUpgradeCostDisplay.textContent = multiplierUpgradeCost;
+  speedUpgradeCostDisplay.textContent = speedUpgradeCost;
+}
+
+</script>
+</body>
+</html>
